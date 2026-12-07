@@ -5,7 +5,8 @@ author: "Yorick Schiffer"
 tags: [grasp, multimodal, sparql, question-answering, knowledge-graphs]
 categories: ["project"]
 draft: false
-image: ""
+description: "GRASP answers natural-language questions over arbitrary knowledge graphs — now with multimodal inputs: images, audio, documents and OCR."
+image: "img/grasp-multimodal-thumbnail.png"
 ---
 
 ## Introduction
