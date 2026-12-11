@@ -2,7 +2,7 @@
 title: "GRASP: Demonstrating Multimodal Reasoning and SPARQL Generation across Knowledge Graphs"
 date: 2026-11-29T12:00:00+01:00
 author: "Yorick Schiffer"
-tags: [grasp, multimodal, sparql, question-answering, knowledge-graphs]
+tags: [grasp, multimodal, sparql, VQA, knowledge-graphs]
 categories: ["project"]
 draft: false
 description: "GRASP answers natural-language questions over arbitrary knowledge graphs — now with multimodal inputs: images, audio, documents and OCR."
@@ -11,31 +11,7 @@ image: "img/grasp-multimodal-thumbnail.png"
 
 ## Introduction
 
-GRASP [[1]](#ref-grasp) is an approach for answering questions on arbitrary given knowledge graphs without requiring training or graph-specific information.
-The GRASP Agent (LLM) iteratively explores a given knowledge graph through predefined functions and constructs a SPARQL query to answer a natural-language question.
-
-This work extends the 2025 GRASP demo system [[2]](#ref-grasp-demo) with multimodal capabilities.
-Besides exploring RDF knowledge graphs, the system can process and retrieve information
-from linked text, images, audio and documents using vision language models (VLMs), audio language models (ALMs) and OCR.
-The resulting multimodal evidence is linked to the knowledge graph and can be used by the GRASP agent
-when answering questions and generating SPARQL queries.
-The system comprises the GRASP Agent, multimodal processing and indexing components, knowledge graph storage,
-and a web application (see figure below).
-
-## Related Work
-
-SPARQL-based question answering is part of knowledge-graph question answering,
-where approaches are commonly fine-tuned for a particular benchmark or knowledge graph [[4]](#ref-decaf), [[5]](#ref-rog), [[6]](#ref-chatkbqa),
-use graph-specific in-context examples or schema information [[7]](#ref-few-shot-transfer), [[8]](#ref-dont-generate), [[9]](#ref-debate-on-graph), [[12]](#ref-dabramo2025),
-or explore the knowledge graph iteratively while constructing a query [[1]](#ref-grasp), [[10]](#ref-spinach), [[11]](#ref-think-on-graph), [[13]](#ref-aruqula2025).
-
-GRASP [[1]](#ref-grasp) belongs to the latter category and is designed for arbitrary RDF knowledge graphs.
-This demo implements multimodal inputs that guide its graph exploration.
-Among related exploratory systems, [SPINACH](https://spinach.genie.stanford.edu) [[10]](#ref-spinach)
-provides a public conversational demo but is limited to Wikidata [[3]](#ref-wikidata).
-
-Related multimodal knowledge-based question answering approaches combine
-multiple modalities with structured knowledge graphs [[14]](#ref-mail), [[15]](#ref-mr-mkg).
+This work extends the 2025 GRASP demo system [[2]](#ref-grasp-demo) with multimodal processing and retrieval capabilities. The extended system integrates information from text, documents, images, and audio with RDF knowledge graphs using vision-language models (VLMs), audio-language models (ALMs), and OCR. By combining graph exploration with multimodal evidence retrieval, GRASP [[1]](#ref-grasp) supports multimodal question answering, SPARQL generation, and multi-turn interactions while providing transparent and verifiable answers.
 
 ## System
 
@@ -71,22 +47,9 @@ Besides a textual question or STT transcription, users can provide documents*, i
 
 ### GRASP Agent
 
-GRASP employs an LLM agent that iteratively explores one or more RDF knowledge graphs through function calls.
-The agent identifies relevant entities and properties, inspects local graph structure,
-executes SPARQL queries, and produces an answer based on the obtained results.
-Where supported by the model provider, constrained decoding ensures
-that generated function calls conform to the available signatures.
+Compared to the previous demo system, the GRASP agent can additionally access and analyze multimodal inputs. It can load an attachment, request a modality-specific analysis and use the resulting evidence to identify relevant entities or relations before generating a SPARQL query. Multimodal information guides graph exploration by providing candidate entities, while the final answer remains grounded in the selected knowledge graph.
 
-In contrast to the previous demo system, the agent can additionally
-access processed multimodal inputs. It may load an attachment,
-request a modality-specific analysis, and use the resulting evidence to
-identify entities or relations before generating a SPARQL query.
-Multimodal information therefore serves as contextual guidance for the exploration process,
-while the final answer remains grounded in the selected knowledge graph.
-
-The system also supports general question answering and multi-turn interaction.
-For follow-up questions, the interaction history preserves both prior agent actions
-and the intermediate representations derived from uploaded inputs.
+The extended system also supports general question answering and multi-turn interactions. For follow-up questions, the interaction history preserves both prior agent actions and intermediate representations derived from uploaded inputs, allowing previously obtained multimodal evidence to be reused.
 
 ### Multimodal Pipeline and Processing
 
@@ -158,15 +121,15 @@ property search, graph inspection, or SPARQL execution.
 <img src="img/analyze-input.png" width="400">
 <img src="img/analyze-output.png" width="700">
 
-*Structured evidence extracted from a newspaper front page [[19]](#ref-gt-frontpage) by GRASP, including visible text and the entity Angela Merkel.*
+*Structured evidence extracted from a newspaper front page [[7]](#ref-gt-frontpage) by GRASP, including visible text and the entity Angela Merkel.*
 
 ## Evaluation
 
 We assessed multimodal GRASP capabilities for knowledge grounded visual question answering (VQA)
 with a focus on tasks that combine recognition of entities from a visual anchor with external factual knowledge.
-For this, we considered three different VQA benchmarks: WikiVQABench [[17]](#ref-wikivqa) for assessing
+For this, we considered three different VQA benchmarks: WikiVQABench [[5]](#ref-wikivqa) for assessing
 capabilities on knowledge grounded questions over Wikipedia images, an adapted subset of the
-ReasonVQA benchmark [[16]](#ref-reasonvqa) and the M³VQA benchmark [[18]](#ref-m3vqa), focusing more on extensive multi-hop reasoning.
+ReasonVQA benchmark [[4]](#ref-reasonvqa) and the M³VQA benchmark [[6]](#ref-m3vqa), focusing more on extensive multi-hop reasoning.
 The benchmarks evaluate the ability to recognize objects or entities in an image and trace relation chains to fetch outside information that can not be inferred based on the image alone.
 
 ### Benchmarks
@@ -175,22 +138,22 @@ All methods received the same image question pairs and
 answer options and were scored using the
 same evaluation methods.
 
-**WikiVQA** — The WikiVQABench benchmark [[17]](#ref-wikivqa) consists of 344 human-curated multiple-choice questions.
+**WikiVQA** — The WikiVQABench benchmark [[5]](#ref-wikivqa) consists of 344 human-curated multiple-choice questions.
 It combines Wikipedia images and their captions with structured knowledge from Wikidata [[3]](#ref-wikidata).
 
 <img src="img/wikivqa_168.jpg" width="300">
 
-*Example question: "There is a famous battle, named after the place marked in red in the picture. In which year did it take place?" — the reasoning chain goes from the red-marked location (Wareo, map [[21]](#ref-fig-wareo-map)) to the associated event (Battle of Wareo) to the year (1943).*
+*Example question: "There is a famous battle, named after the place marked in red in the picture. In which year did it take place?" — the reasoning chain goes from the red-marked location (Wareo, map [[9]](#ref-fig-wareo-map)) to the associated event (Battle of Wareo) to the year (1943).*
 
-**ReasonVQA** — For ReasonVQA [[16]](#ref-reasonvqa) we selected a subset covering a wide variety of question categories, prioritizing multi step reasoning questions that combine visual information with structured knowledge.
+**ReasonVQA** — For ReasonVQA [[4]](#ref-reasonvqa) we selected a subset covering a wide variety of question categories, prioritizing multi step reasoning questions that combine visual information with structured knowledge.
 Because the dataset was generated, we additionally modified our subset of 100 questions by curating
 the wording of the questions to avoid ambiguity and removing unsuitable options from the multiple-choice selection.
 
 <img src="img/reasonvqa_4434145.jpg" width="300">
 
-*Example question (image from Visual Genome [[20]](#ref-krishna2017visualgenome)): "In this photo, a drinking glass on the table stands next to a bottle of hot sauce; where was the founder of that hot sauce born?" — the reasoning chain goes from the bottle (Tabasco) to its founder (Edmund McIlhenny) to his birthplace (Hagerstown).*
+*Example question (image from Visual Genome [[8]](#ref-krishna2017visualgenome)): "In this photo, a drinking glass on the table stands next to a bottle of hot sauce; where was the founder of that hot sauce born?" — the reasoning chain goes from the bottle (Tabasco) to its founder (Edmund McIlhenny) to his birthplace (Hagerstown).*
 
-**M³VQA** — The 124 question subset from the M³VQA benchmark [[18]](#ref-m3vqa) is made up of the most complex questions featuring six or more entities in their reasoning chain to evaluate multimodal, multi-entity and multi-hop reasoning.
+**M³VQA** — The 124 question subset from the M³VQA benchmark [[6]](#ref-m3vqa) is made up of the most complex questions featuring six or more entities in their reasoning chain to evaluate multimodal, multi-entity and multi-hop reasoning.
 This subset is selected for its higher reasoning complexity combining visual evidence from multiple images through sequential and parallel reasoning steps.
 However it comes with a low diversity of question topics relative to the entire benchmark.
 
@@ -212,7 +175,7 @@ and accesses the knowledge graph through simple label-search and SPARQL-query to
 The RAW baseline uses the same model backbones to answer each question from the provided image and answer options,
 relying only on internal knowledge without accessing any tools.
 
-The basic KG agent baseline (Pydantic) answers directly from the given image, question and options. Implemented with [PydanticAI](https://github.com/pydantic/pydantic-ai) [[22]](#ref-pydanticai), it uses the same model backbones with two simple tool calls for KG access:
+The basic KG agent baseline (Pydantic) answers directly from the given image, question and options. Implemented with [PydanticAI](https://github.com/pydantic/pydantic-ai) [[10]](#ref-pydanticai), it uses the same model backbones with two simple tool calls for KG access:
 `query_sparql` which executes an arbitrary SPARQL query and
 `search_label` that searches for entities or properties in the knowledge graph by label or alias substring.
 
@@ -246,11 +209,11 @@ However, a successful SPARQL execution is not enough, when initial image-to-enti
 
 Answer finalisation was also a notable failure mode, as GPT-6 Luna answered correctly through the required `answer()` tool call in 50.3% of the WikiVQABench questions, while another 31.4% could only be salvaged from the last assistant message, where the GRASP Agent had answered but never committed its solution.
 
-**Successful trace** [[17]](#ref-wikivqa): GRASP correctly identifies Duvvuri Subbamma from the inscription of a sculpture and retrieves her party affiliation (Indian National Congress) from Wikidata.
+**Successful trace** [[5]](#ref-wikivqa): GRASP correctly identifies Duvvuri Subbamma from the inscription of a sculpture and retrieves her party affiliation (Indian National Congress) from Wikidata.
 
 <img src="img/wikivqa_129.jpg" width="300">
 
-**Failure trace** [[17]](#ref-wikivqa): GRASP misidentifies a temple as the Temple of Eshmun and then retrieves Sidon as its location — a valid SPARQL result, but incorrect for the image.
+**Failure trace** [[5]](#ref-wikivqa): GRASP misidentifies a temple as the Temple of Eshmun and then retrieves Sidon as its location — a valid SPARQL result, but incorrect for the image.
 
 <img src="img/wikivqa_121.jpg" width="300">
 
@@ -278,18 +241,6 @@ In prior tests, we observed that loading the multimodal evidence directly into c
         <li id="ref-grasp"> S. Walter and H. Bast, "GRASP: Generic Reasoning and SPARQL Generation across Knowledge Graphs," in <em>The Semantic Web – ISWC 2025</em>, LNCS vol. 16140, Springer, pp. 271–289, 2025. doi: <a href="https://doi.org/10.1007/978-3-032-09527-5_15">10.1007/978-3-032-09527-5_15</a>, <a href="https://arxiv.org/abs/2507.08107">arXiv:2507.08107</a>. </li>
         <li id="ref-grasp-demo"> S. Walter and H. Bast, "GRASP: Generic Reasoning and SPARQL Generation across Knowledge Graphs – Demo System," in <em>ISWC 2025 Companion Volume</em>, 2025, pp. 475–482. </li>
         <li id="ref-wikidata"> D. Vrandečić and M. Krötzsch, "Wikidata: A Free Collaborative Knowledgebase," <em>Communications of the ACM</em>, vol. 57, pp. 78–85, 2014. </li>
-        <li id="ref-decaf"> D. Yu et al., "DecAF: Joint Decoding of Answers and Logical Forms for Question Answering over Knowledge Bases," in <em>ICLR</em>, OpenReview.net, 2023. </li>
-        <li id="ref-rog"> L. Luo, Y. Li, G. Haffari, and S. Pan, "Reasoning on Graphs: Faithful and Interpretable Large Language Model Reasoning," in <em>ICLR</em>, OpenReview.net, 2024. </li>
-        <li id="ref-chatkbqa"> H. Luo et al., "ChatKBQA: A Generate-then-Retrieve Framework for Knowledge Base Question Answering with Fine-tuned Large Language Models," in <em>ACL (Findings)</em>, Association for Computational Linguistics, 2024, pp. 2039–2056. </li>
-        <li id="ref-few-shot-transfer"> M. Patidar, R. Sawhney, A. K. Singh, B. Chatterjee, Mausam, and I. Bhattacharya, "Few-shot Transfer Learning for Knowledge Base Question Answering: Fusing Supervised Models with In-context Learning," in <em>ACL (1)</em>, Association for Computational Linguistics, 2024, pp. 9147–9165. </li>
-        <li id="ref-dont-generate"> Y. Gu, X. Deng, and Y. Su, "Don't Generate, Discriminate: A Proposal for Grounding Language Models to Real-World Environments," in <em>ACL (1)</em>, Association for Computational Linguistics, 2023, pp. 4928–4949. </li>
-        <li id="ref-debate-on-graph"> J. Ma et al., "Debate on Graph: A Flexible and Reliable Reasoning Framework for Large Language Models," in <em>AAAI</em>, AAAI Press, 2025, pp. 24768–24776. </li>
-        <li id="ref-spinach"> S. Liu, S. J. Semnani, H. Triedman, J. Xu, I. D. Zhao, and M. S. Lam, "SPINACH: SPARQL-based Information Navigation for Challenging Real-World Questions," in <em>EMNLP (Findings)</em>, Association for Computational Linguistics, 2024, pp. 15977–16001. Demo: <a href="https://spinach.genie.stanford.edu">spinach.genie.stanford.edu</a>. </li>
-        <li id="ref-think-on-graph"> J. Sun et al., "Think-on-Graph: Deep and Responsible Reasoning of Large Language Model on Knowledge Graph," in <em>ICLR</em>, OpenReview.net, 2024. </li>
-        <li id="ref-dabramo2025"> J. D'Abramo, A. Zugarini, and P. Torroni, "Investigating Large Language Models for Text-to-SPARQL Generation," in <em>Proceedings of the 4th International Workshop on Knowledge-Augmented Methods for Natural Language Processing</em>, Association for Computational Linguistics, 2025, pp. 66–80. doi: <a href="https://doi.org/10.18653/v1/2025.knowledgenlp-1.5">10.18653/v1/2025.knowledgenlp-1.5</a>. </li>
-        <li id="ref-aruqula2025"> F. Brei, L. Bühmann, J. Frey, D. Gerber, L.-P. Meyer, C. Stadler, and K. Bulert, "ARUQULA: An LLM-based Text2SPARQL Approach Using ReAct and Knowledge Graph Exploration Utilities," in <em>Proceedings of the First International TEXT2SPARQL Challenge</em>, CEUR Workshop Proceedings, 2025, pp. 49–63. <a href="https://ceur-ws.org/Vol-4094/">https://ceur-ws.org/Vol-4094/</a>. </li>
-        <li id="ref-mail"> J. Dong, Q. Zhang, H. Zhou, D. Zha, P. Zheng, and X. Huang, "Modality-aware Integration with Large Language Models for Knowledge-based Visual Question Answering," in <em>Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)</em>, Association for Computational Linguistics, 2024, pp. 2417–2429. doi: <a href="https://doi.org/10.18653/v1/2024.acl-long.132">10.18653/v1/2024.acl-long.132</a>. </li>
-        <li id="ref-mr-mkg"> J. Lee, S. Park, J. Lee, H. Kim, J. Kim, H. Kim, and J. Kang, "Multimodal Reasoning with Multimodal Knowledge Graph," in <em>Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)</em>, Association for Computational Linguistics, 2024, pp. 10674–10691. doi: <a href="https://doi.org/10.18653/v1/2024.acl-long.579">10.18653/v1/2024.acl-long.579</a>. </li>
         <li id="ref-reasonvqa"> D. T. Tran, T.-K. Tran, M. Hauswirth, and D. Le Phuoc, "ReasonVQA: A Multi-hop Reasoning Benchmark with Structural Knowledge for Visual Question Answering," in <em>Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)</em>, 2025, pp. 18793–18803. <a href="https://arxiv.org/abs/2507.16403">arXiv:2507.16403</a>. </li>
         <li id="ref-wikivqa"> B. Shbita, P. Li, and A. L. Gentile, "WikiVQABench: A Knowledge-Grounded Visual Question Answering Benchmark from Wikipedia and Wikidata," IBM Research, arXiv preprint <a href="https://arxiv.org/abs/2605.21479">arXiv:2605.21479</a>, 2026. </li>
         <li id="ref-m3vqa"> J. Ma, L. Guo, Y. Liu, Z. Zhao, D. Hao, X. Lin, and J. Liu, "M³VQA: A Benchmark for Multimodal, Multi-Entity, Multi-Hop Visual Question Answering," Chinese Academy of Sciences, arXiv preprint <a href="https://arxiv.org/abs/2604.25122">arXiv:2604.25122</a>, 2026. </li>
