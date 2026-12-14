@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="356" viewBox="0 0 720 356" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">
+<text x="0" y="16" font-size="12.5" fill="#6b7b82"><tspan font-weight="700" fill="#3c484e">legacy Id</tspan>   141 ms per execution</text>
+<rect x="0" y="24" width="50.6" height="6" rx="2" fill="#6b7b82"/>
+<g><title>runLazyJoinAndConvertToGenerator (lambda), 141 ms (759 samples)</title><rect x="0.0" y="150.0" width="719.0" height="17" rx="2" fill="#d6b37d"/>
+<text x="4.0" y="163.0" font-size="11" fill="#3c484e">runLazyJoinAndConvertToGenerator (lambda) · 141 ms</text>
+</g>
+<g><title>computeResultForTwoIndexScans (lambda), 141 ms (759 samples)</title><rect x="0.0" y="132.0" width="719.0" height="17" rx="2" fill="#f0e2c8"/>
+<text x="4.0" y="145.0" font-size="11" fill="#3c484e">computeResultForTwoIndexScans (lambda) · 141 ms</text>
+</g>
+<g><title>runJoin, 140 ms (754 samples)</title><rect x="0.0" y="114.0" width="714.3" height="17" rx="2" fill="#d6b37d"/>
+<text x="4.0" y="127.0" font-size="11" fill="#3c484e">runJoin · 140 ms</text>
+</g>
+<g><title>joinAndRemoveLessThanCurrentEl, 139 ms (748 samples)</title><rect x="0.0" y="96.0" width="708.6" height="17" rx="2" fill="#f0e2c8"/>
+<text x="4.0" y="109.0" font-size="11" fill="#3c484e">joinAndRemoveLessThanCurrentEl · 139 ms</text>
+</g>
+<g><title>compareThreeWay, 63 ms (341 samples)</title><rect x="0.0" y="78.0" width="322.5" height="17" rx="2" fill="#2f6b80"/>
+<text x="4.0" y="91.0" font-size="11" fill="#ffffff">compareThreeWay · 63 ms</text>
+</g>
+<g><title>addRows, 12 ms (65 samples)</title><rect x="323.5" y="78.0" width="60.7" height="17" rx="2" fill="#d6b37d"/>
+<text x="327.5" y="91.0" font-size="11" fill="#3c484e">12 ms</text>
+</g>
+<g><title>flush, 3.5 ms (19 samples)</title><rect x="385.1" y="78.0" width="17.0" height="17" rx="2" fill="#d6b37d"/>
+</g>
+<g><title>operator() (lambda), 3.0 ms (16 samples)</title><rect x="385.1" y="60.0" width="14.2" height="17" rx="2" fill="#f0e2c8"/>
+</g>
+<g><title>__invoke_impl, 3.0 ms (16 samples)</title><rect x="385.1" y="42.0" width="14.2" height="17" rx="2" fill="#d6b37d"/>
+</g>
+<text x="0" y="206" font-size="12.5" fill="#6b7b82"><tspan font-weight="700" fill="#3c484e">SplitId with split columns</tspan>   2010 ms per execution</text>
+<rect x="0" y="214" width="720.0" height="6" rx="2" fill="#6b7b82"/>
+<g><title>runLazyJoinAndConvertToGenerator (lambda), 2010 ms (1200 samples)</title><rect x="0.0" y="304.0" width="719.0" height="17" rx="2" fill="#d6b37d"/>
+<text x="4.0" y="317.0" font-size="11" fill="#3c484e">runLazyJoinAndConvertToGenerator (lambda) · 2010 ms</text>
+</g>
+<g><title>computeResultForTwoIndexScans (lambda), 2010 ms (1200 samples)</title><rect x="0.0" y="286.0" width="719.0" height="17" rx="2" fill="#f0e2c8"/>
+<text x="4.0" y="299.0" font-size="11" fill="#3c484e">computeResultForTwoIndexScans (lambda) · 2010 ms</text>
+</g>
+<g><title>runJoin, 2010 ms (1200 samples)</title><rect x="0.0" y="268.0" width="719.0" height="17" rx="2" fill="#d6b37d"/>
+<text x="4.0" y="281.0" font-size="11" fill="#3c484e">runJoin · 2010 ms</text>
+</g>
+<g><title>zipperJoinWithUndef (lambda), 2002 ms (1195 samples)</title><rect x="0.0" y="250.0" width="716.0" height="17" rx="2" fill="#f0e2c8"/>
+<text x="4.0" y="263.0" font-size="11" fill="#3c484e">zipperJoinWithUndef (lambda) · 2002 ms</text>
+</g>
+<g><title>splitLayout::operator&lt;=&gt;, 1568 ms (936 samples)</title><rect x="0.0" y="232.0" width="560.6" height="17" rx="2" fill="#2f6b80"/>
+<text x="4.0" y="245.0" font-size="11" fill="#ffffff">splitLayout::operator&lt;=&gt; · 1568 ms</text>
+</g>
+<g><title>compareThreeWay, 149 ms (89 samples)</title><rect x="561.6" y="232.0" width="52.4" height="17" rx="2" fill="#2f6b80"/>
+<text x="565.6" y="245.0" font-size="11" fill="#ffffff">149 ms</text>
+</g>
+<g><title>addRows, 45 ms (27 samples)</title><rect x="615.0" y="232.0" width="15.2" height="17" rx="2" fill="#d6b37d"/>
+</g>
+<rect x="0" y="341" width="10" height="10" rx="2" fill="#2f6b80"/><text x="16" y="350" font-size="11" fill="#6b7b82">comparison of Ids and of the IdRef</text>
+<text x="720" y="350" font-size="11" fill="#6b7b82" text-anchor="end">width = share of the time, caller below callee</text>
+</svg>

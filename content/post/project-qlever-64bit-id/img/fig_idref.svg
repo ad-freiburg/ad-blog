@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 224" width="720" height="224" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+<rect width="720" height="224" fill="#ffffff"/>
+<defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#f2f4f5"/><line x1="0" y1="0" x2="0" y2="6" stroke="#b5c0c5" stroke-width="1.5"/></pattern><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7b82"/></marker></defs>
+<text x="30.0" y="24.0" font-size="14" fill="#3c484e" text-anchor="start" font-weight="bold">legacy column</text>
+<rect x="30.0" y="50.0" width="66.0" height="30.0" rx="4" fill="#d5e4ea" stroke="#ffffff" stroke-width="2"/>
+<text x="63.0" y="69.0" font-size="11" fill="#3c484e" text-anchor="middle">Id 0</text>
+<rect x="96.0" y="50.0" width="66.0" height="30.0" rx="4" fill="#2f6b80" stroke="#ffffff" stroke-width="2"/>
+<text x="129.0" y="69.0" font-size="11" fill="#ffffff" text-anchor="middle">Id 1</text>
+<rect x="162.0" y="50.0" width="66.0" height="30.0" rx="4" fill="#d5e4ea" stroke="#ffffff" stroke-width="2"/>
+<text x="195.0" y="69.0" font-size="11" fill="#3c484e" text-anchor="middle">Id 2</text>
+<rect x="228.0" y="50.0" width="66.0" height="30.0" rx="4" fill="#d5e4ea" stroke="#ffffff" stroke-width="2"/>
+<text x="261.0" y="69.0" font-size="11" fill="#3c484e" text-anchor="middle">Id 3</text>
+<rect x="84.0" y="130.0" width="90.0" height="30.0" rx="4" fill="#ffffff" stroke="#3c484e" stroke-width="2"/>
+<text x="129.0" y="149.0" font-size="13" fill="#3c484e" text-anchor="middle">Id&amp;</text>
+<line x1="129.0" y1="130.0" x2="129.0" y2="84.0" stroke="#6b7b82" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="129.0" y="180.0" font-size="12" fill="#6b7b82" text-anchor="middle" font-weight="normal">points to a real Id</text>
+<text x="360.0" y="24.0" font-size="14" fill="#3c484e" text-anchor="start" font-weight="bold">split column</text>
+<rect x="360.0" y="50.0" width="66.0" height="30.0" rx="4" fill="#d5e4ea" stroke="#ffffff" stroke-width="2"/>
+<text x="393.0" y="69.0" font-size="11" fill="#3c484e" text-anchor="middle">payload 0</text>
+<rect x="426.0" y="50.0" width="66.0" height="30.0" rx="4" fill="#2f6b80" stroke="#ffffff" stroke-width="2"/>
+<text x="459.0" y="69.0" font-size="11" fill="#ffffff" text-anchor="middle">payload 1</text>
+<rect x="492.0" y="50.0" width="66.0" height="30.0" rx="4" fill="#d5e4ea" stroke="#ffffff" stroke-width="2"/>
+<text x="525.0" y="69.0" font-size="11" fill="#3c484e" text-anchor="middle">payload 2</text>
+<rect x="558.0" y="50.0" width="66.0" height="30.0" rx="4" fill="#d5e4ea" stroke="#ffffff" stroke-width="2"/>
+<text x="591.0" y="69.0" font-size="11" fill="#3c484e" text-anchor="middle">payload 3</text>
+<rect x="360.0" y="88.0" width="22.0" height="22.0" rx="4" fill="#f0e2c8" stroke="#ffffff" stroke-width="2"/>
+<rect x="382.0" y="88.0" width="22.0" height="22.0" rx="4" fill="#c99a55" stroke="#ffffff" stroke-width="2"/>
+<rect x="404.0" y="88.0" width="22.0" height="22.0" rx="4" fill="#f0e2c8" stroke="#ffffff" stroke-width="2"/>
+<rect x="426.0" y="88.0" width="22.0" height="22.0" rx="4" fill="#f0e2c8" stroke="#ffffff" stroke-width="2"/>
+<text x="634.0" y="70.0" font-size="12" fill="#6b7b82" text-anchor="start" font-weight="normal">payloads</text>
+<text x="634.0" y="104.0" font-size="12" fill="#6b7b82" text-anchor="start" font-weight="normal">datatypes</text>
+<rect x="380.0" y="160.0" width="210.0" height="30.0" rx="4" fill="#ffffff" stroke="#3c484e" stroke-width="2"/>
+<text x="485.0" y="179.0" font-size="12" fill="#3c484e" text-anchor="middle">IdRef { payload_, datatype_ }</text>
+<path d="M530.0,160.0 C530.0,120.0 459.0,120.0 459.0,84.0" fill="none" stroke="#6b7b82" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M410.0,160.0 C410.0,135.0 393.0,138.0 393.0,114.0" fill="none" stroke="#6b7b82" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="485.0" y="210.0" font-size="12" fill="#6b7b82" text-anchor="middle" font-weight="normal">no Id in memory, two pointers</text>
+</svg>

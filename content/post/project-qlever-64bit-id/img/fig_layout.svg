@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 274" width="720" height="274" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+<rect width="720" height="274" fill="#ffffff"/>
+<defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#f2f4f5"/><line x1="0" y1="0" x2="0" y2="6" stroke="#b5c0c5" stroke-width="1.5"/></pattern><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7b82"/></marker></defs>
+<text x="20.0" y="45.0" font-size="14" fill="#3c484e" text-anchor="start" font-weight="bold">legacy Id</text>
+<text x="20.0" y="61.0" font-size="12" fill="#6b7b82" text-anchor="start" font-weight="normal">8 bytes</text>
+<rect x="200.0" y="30.0" width="14.0" height="34.0" rx="4" fill="#c99a55" stroke="#ffffff" stroke-width="2"/>
+<rect x="214.0" y="30.0" width="210.0" height="34.0" rx="4" fill="#2f6b80" stroke="#ffffff" stroke-width="2"/>
+<text x="319.0" y="51.0" font-size="12" fill="#ffffff" text-anchor="middle">60-bit payload</text>
+<text x="436.0" y="51.0" font-size="12" fill="#6b7b82" text-anchor="start" font-weight="normal">4-bit datatype in the upper bits</text>
+<text x="20.0" y="115.0" font-size="14" fill="#3c484e" text-anchor="start" font-weight="bold">SplitId as a struct</text>
+<text x="20.0" y="131.0" font-size="12" fill="#6b7b82" text-anchor="start" font-weight="normal">16 bytes</text>
+<rect x="200.0" y="100.0" width="224.0" height="34.0" rx="4" fill="#2f6b80" stroke="#ffffff" stroke-width="2"/>
+<text x="312.0" y="121.0" font-size="12" fill="#ffffff" text-anchor="middle">64-bit payload</text>
+<rect x="424.0" y="100.0" width="28.0" height="34.0" rx="4" fill="#c99a55" stroke="#ffffff" stroke-width="2"/>
+<text x="438.0" y="121.0" font-size="11" fill="#ffffff" text-anchor="middle">dt</text>
+<rect x="452.0" y="100.0" width="196.0" height="34.0" rx="4" fill="url(#hatch)" stroke="#ffffff" stroke-width="2"/>
+<text x="550.0" y="121.0" font-size="12" fill="#6b7b82" text-anchor="middle">7 bytes padding</text>
+<text x="20.0" y="185.0" font-size="14" fill="#3c484e" text-anchor="start" font-weight="bold">split column</text>
+<text x="20.0" y="201.0" font-size="12" fill="#6b7b82" text-anchor="start" font-weight="normal">9 bytes per entry</text>
+<rect x="200.0" y="170.0" width="224.0" height="34.0" rx="4" fill="#d5e4ea" stroke="#ffffff" stroke-width="2"/>
+<text x="312.0" y="191.0" font-size="12" fill="#3c484e" text-anchor="middle">payloads[i-1]</text>
+<rect x="424.0" y="170.0" width="224.0" height="34.0" rx="4" fill="#2f6b80" stroke="#ffffff" stroke-width="2"/>
+<text x="536.0" y="191.0" font-size="12" fill="#ffffff" text-anchor="middle">payloads[i]</text>
+<text x="658.0" y="192.0" font-size="16" fill="#6b7b82" text-anchor="start" font-weight="normal">…</text>
+<rect x="200.0" y="216.0" width="28.0" height="34.0" rx="4" fill="#f0e2c8" stroke="#ffffff" stroke-width="2"/>
+<rect x="228.0" y="216.0" width="28.0" height="34.0" rx="4" fill="#c99a55" stroke="#ffffff" stroke-width="2"/>
+<rect x="256.0" y="216.0" width="28.0" height="34.0" rx="4" fill="#f0e2c8" stroke="#ffffff" stroke-width="2"/>
+<rect x="284.0" y="216.0" width="28.0" height="34.0" rx="4" fill="#f0e2c8" stroke="#ffffff" stroke-width="2"/>
+<text x="322.0" y="238.0" font-size="16" fill="#6b7b82" text-anchor="start" font-weight="normal">…</text>
+<text x="346.0" y="237.0" font-size="12" fill="#6b7b82" text-anchor="start" font-weight="normal">datatypes[i], one byte each</text>
+</svg>
