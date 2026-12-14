@@ -287,10 +287,8 @@ To keep it like this, a CI job builds and tests every PR also with the flag
 ([#3882](https://github.com/ad-freiburg/qlever/pull/3882)), and this job has to pass.
 
 An index can neither be upgraded nor downgraded at the moment, so it has to be built from scratch from the plain data.
-To prevent loading an index with the wrong binary, the version number of the index format now contains bits for the
-layout ([#4069](https://github.com/ad-freiburg/qlever/pull/4069)).
-With the flag the version number is much higher, and a binary of the other layout refuses to load the index with an
-error message.
+QLever does not check yet whether an index was built with the same layout as the binary, so keep the indexes of the two
+builds in separate folders.
 
 {{< notice warning >}}
 The SplitId is still experimental, and its index format can still change.
@@ -308,6 +306,24 @@ cmake --build build --target qlever-index qlever-server
 ```
 
 Everything else, like the Qleverfile and the queries, stays the same.
+
+There is also a [Dockerfile](https://github.com/pas-kes/bachelor-project/blob/main/Dockerfile) that builds QLever with
+the SplitId like the official Docker image, for Linux and for a Mac with Apple silicon:
+
+```bash
+curl -o Dockerfile https://raw.githubusercontent.com/pas-kes/bachelor-project/refs/heads/main/Dockerfile
+docker build -t qlever-splitid .
+```
+
+For example, this builds an index of the Olympics data set in an empty folder and starts the server on port 7019:
+
+```bash
+docker run -it --rm -u $(id -u):$(id -g) -v $(pwd):/data -w /data -p 7019:7019 qlever-splitid \
+  -c "qlever setup-config olympics && qlever get-data && qlever index && qlever start && qlever log"
+```
+
+To use it with the `qlever` script, set `SYSTEM = docker` and `IMAGE = qlever-splitid` in the `[runtime]`
+section of the Qleverfile.
 
 ## Benchmarks
 
@@ -586,8 +602,6 @@ on the AI completely, even if the AI later changes my code completely.
       - [#3945](https://github.com/ad-freiburg/qlever/pull/3945), the storage traits of the IdTable columns
       - [#3947](https://github.com/ad-freiburg/qlever/pull/3947), the split columns in the IdTable
       - [#4065](https://github.com/ad-freiburg/qlever/pull/4065), always inline the common case of `Id::compareThreeWay`
-      - [#4069](https://github.com/ad-freiburg/qlever/pull/4069), the layout flag in the version number of the index
-        format
   - Sparqloscope: Bast, Kalmbach, Textor-Falconi, Ullinger, "Sparqloscope: A generic benchmark for the comprehensive and
     concise performance evaluation of SPARQL engines", ISWC
     2025, [paper](https://ad-publications.cs.uni-freiburg.de/ISWC_sparqloscope_BKTU_2025.pdf)
