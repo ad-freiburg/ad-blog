@@ -186,16 +186,28 @@ The basic KG agent baseline (Pydantic) answers directly from the given image, qu
 | M³VQA | GLM-5.3 Flash | 26.6 | 23.4 | **29.0** |
 |  | GPT-6 Luna | **34.7** | 31.5 | 33.9 |
 |  | DeepSeek V4.1 Flash | 21.8 | **34.7** | 33.9 |
+| M³VQA (Descr.) | GLM-5.3 Flash | 70.2 | **75.8** | 71.0 |
+|  | GPT-6 Luna | 68.5 | **83.9** | 73.4 |
+|  | DeepSeek V4.1 Flash | 65.3 | **79.0** | 75.8 |
 | WikiVQABench | GLM-5.3 Flash | 78.8 | **82.6** | 77.6 |
 |  | GPT-6 Luna | 75.3 | **81.7** | 74.7 |
-|  | DeepSeek V4.1 Flash | 72.1 | **80.8** | 75.3 |
+|  | DeepSeek V4.1 Flash | 72.1 | **80.2** | 75.3 |
 | ReasonVQA | GLM-5.3 Flash | 92.0 | **94.0** | 88.0 |
 |  | GPT-6 Luna | 94.0 | **96.0** | 90.0 |
 |  | DeepSeek V4.1 Flash | 87.0 | **95.0** | 93.0 |
 
-GRASP shows a high improvement in the WikiVQA benchmark while the differences in performance over the ReasonVQA subset remain small.
-On M³VQA there is no clear winner as the questions remain hard for all methods and models and the scoring is more difficult, as the benchmark is built as a clear multiple-choice quiz with exact answers.
-In total GRASP could outperform the baselines on two benchmarks.
+*RAW, GRASP, and Pydantic benchmark results. Scores are reported
+as accuracy in percent. Pydantic predictions are rescored using
+the same evaluator as RAW and GRASP. M³VQA (Desc.) was run using the
+question and an image entity description as input,
+omiting the visual entity recognition.*
+
+GRASP shows a clear improvement on the WikiVQABench benchmark, while the performance
+differences on the ReasonVQA subset remain small.
+
+On the original M³VQA benchmark with images, there is no clear winner, as the questions remain challenging for all methods and models and the open ended questions make scoring more difficult.
+When omiting the image recognition part and providing a predetermined image entity description instead alongside
+the question, the results align more closely with the other two benchmarks, with GRASP consitently outperforming both baselines across all models.
 
 ## Conclusion
 
@@ -231,7 +243,7 @@ A valid SPARQL result therefore does not guarantee a correct answer.
 
 The scoring also introduces an issue, as GRASP can successfully solve a VQA question but fail to submit the final answer through the required `answer()` call.
 Therefore we scored the model's final assistant message in an independent audit, when no output was committed by the GRASP Agent.
-The M³VQA scores were not audited in this way and should be interpreted as an upper-bound estimate.
+For M³VQA (Descr.), we audited each recovered GRASP answer. The M³VQA scores with images include unverified recoveries and should be interpreted as upper-bound estimates.
 
 In prior tests, we observed that loading the multimodal evidence directly into context improves the performance, outperforming visual extraction by a separate model.
 
