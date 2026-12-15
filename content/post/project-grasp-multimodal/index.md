@@ -189,7 +189,7 @@ The basic KG agent baseline (Pydantic) answers directly from the given image, qu
 | M³VQA (Descr.) | GLM-5.3 Flash | 70.2 | **75.8** | 71.0 |
 |  | GPT-6 Luna | 68.5 | **83.9** | 73.4 |
 |  | DeepSeek V4.1 Flash | 65.3 | **79.0** | 75.8 |
-| WikiVQABench | GLM-5.3 Flash | 78.8 | **82.6** | 77.6 |
+| WikiVQABench | GLM-5.3 Flash | 78.8 | **82.6** | 78.2 |
 |  | GPT-6 Luna | 75.3 | **81.7** | 74.7 |
 |  | DeepSeek V4.1 Flash | 72.1 | **80.2** | 75.3 |
 | ReasonVQA | GLM-5.3 Flash | 92.0 | **94.0** | 88.0 |
